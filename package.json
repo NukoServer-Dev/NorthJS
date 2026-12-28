@@ -1,0 +1,56 @@
+{
+  "name": "northjs",
+  "version": "0.1.0",
+  "description": "TypeScriptを解釈してNorthScriptに変換・実行するパッケージ",
+  "main": "./dist/index.js",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "build": "tsc -p tsconfig.json",
+    "prepare": "npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NukoServer-Dev/NorthJS.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/NukoServer-Dev/NorthJS/issues"
+  },
+  "homepage": "https://github.com/NukoServer-Dev/NorthJS#readme",
+  "types": "./dist/index.d.ts",
+  "exports:": {
+    ":import": "./dist/index.js",
+    ":types": "./dist/index.d.ts",
+    "/dsl:import": "./dist/dsl.js",
+    "/dsl:types": "./dist/dsl.d.ts",
+    "/package": {
+      "json": "./package.json"
+    }
+  },
+  "files": [
+    {
+      ":": "dist"
+    },
+    {
+      ":": "src"
+    },
+    {
+      ":": "dist"
+    },
+    {
+      ":": "src"
+    },
+    {
+      ":": "README.md"
+    }
+  ],
+  "devDependencies": {
+    "@types/node": "^25.0.0"
+  },
+  "dependencies": {
+    "typescript": "^5.9.3"
+  }
+}
