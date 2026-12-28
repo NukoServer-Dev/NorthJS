@@ -1,5 +1,5 @@
 {
-  "name": "northjs",
+  "name": "@nekodev123/northjs",
   "version": "1.0.0",
   "description": "TypeScriptを解釈してNorthScriptに変換するパッケージ",
   "main": "./dist/index.js",
