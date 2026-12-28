@@ -8,5 +8,5 @@
 ## 使ってみる
 HelloWorldをコンパイルしてNorthScriptにする例↓
 ```
-node compile.js hello
+node compile.js hello/hello.js
 ```
