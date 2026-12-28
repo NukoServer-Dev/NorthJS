@@ -1,7 +1,7 @@
 {
   "name": "northjs",
   "version": "0.1.0",
-  "description": "TypeScriptを解釈してNorthScriptに変換・実行するパッケージ",
+  "description": "TypeScriptを解釈してNorthScriptに変換するパッケージ",
   "main": "./dist/index.js",
   "scripts": {
     "test": "node --test test/*.test.mjs",
@@ -14,7 +14,7 @@
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
+  "license": "MIT",
   "type": "module",
   "bugs": {
     "url": "https://github.com/NukoServer-Dev/NorthJS/issues"
