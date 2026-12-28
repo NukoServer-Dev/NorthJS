@@ -1,10 +1,8 @@
-import { text, button, onTap, setText } from "northjs/dsl";
+import { text, button, onTap, setText } from "@nekodev123/northjs/dsl";
 
-let count = 0;
-const score = text("0");
-const add = button("+1");
+const world = text("..");
+const hello = button("Hello!");
 
-onTap(add, () => {
-  count += 1;
-  setText(score, count);
+onTap(hello, () => {
+  setText(world, "Hello World!");
 });
