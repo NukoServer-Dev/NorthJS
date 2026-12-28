@@ -4,11 +4,10 @@ TypeScript（のサブセット）を **NorthScript**（https://north.rip/i/prof
 
 > 注意: これは North.rip の公式実装ではなく、TypeScriptの全機能はサポートしません（NorthScriptに対応する機能のみ）。
 
-## インストール / ビルド
+## インストール
 
 ```bash
-npm install
-npm run build
+npm install @nekodev123/northjs
 ```
 
 ## 使い方
