@@ -90,6 +90,8 @@ function emitStatement(node: ts.Statement, ctx: Ctx): string | null {
   if (ts.isExpressionStatement(node)) {
     const ev = emitEventCall(node.expression, ctx);
     if (ev) return ev;
+    const named = tryEmitNamedElementAssignment(node.expression, ctx);
+    if (named) return ind(ctx) + named;
     return ind(ctx) + emitExpr(node.expression, ctx, false);
   }
   if (ts.isVariableStatement(node)) return emitVarStatement(node, ctx, false);
@@ -146,14 +148,25 @@ function typeFromAnnotation(type: ts.TypeNode | undefined, ctx: Ctx, node: ts.No
   fail(ctx, node, 'Only number, string, boolean parameter types are supported');
 }
 
-function emitVarStatement(node: ts.VariableStatement, ctx: Ctx, topLevel: boolean): string {
+function emitVarStatement(node: ts.VariableStatement, ctx: Ctx, topLevel: boolean): string | null {
+  // Ignore ambient declarations: `declare const x: Handle;`
+  const isDeclare = node.modifiers?.some(m => m.kind === ts.SyntaxKind.DeclareKeyword) ?? false;
+  if (isDeclare) return null;
+
   const isConst = (node.declarationList.flags & ts.NodeFlags.Const) !== 0;
   const lines: string[] = [];
   for (const decl of node.declarationList.declarations) {
     if (!ts.isIdentifier(decl.name)) fail(ctx, decl, 'Only simple identifier bindings are supported');
     const name = decl.name.text;
     if (RESERVED.has(name)) fail(ctx, decl, `Variable name '${name}' is reserved`);
-    if (!decl.initializer) fail(ctx, decl, 'Variable must have an initializer');
+    if (!decl.initializer) {
+      // Allow type-only placeholders like: let reset!: Handle;
+      if (decl.type) {
+        warn(ctx, decl, `Ignored uninitialized declaration '${name}' (type-only placeholder)`);
+        continue;
+      }
+      fail(ctx, decl, 'Variable must have an initializer');
+    }
 
     // Special case: const name = text(...) / button(...) / grid(...) / stage(...) / sprite(...) / counter(...) / image(...)
     // => emit the call with "as name" (NorthScript named element)
@@ -219,6 +232,15 @@ function tryEmitNamedElement(name: string, init: ts.Expression, ctx: Ctx, _topLe
     }
   }
   return null;
+}
+
+function tryEmitNamedElementAssignment(expr: ts.Expression, ctx: Ctx): string | null {
+  // Support: score = text("...")  (assignment used as named element declaration inside box callback)
+  if (!ts.isBinaryExpression(expr) || expr.operatorToken.kind !== ts.SyntaxKind.EqualsToken) return null;
+  if (!ts.isIdentifier(expr.left)) return null;
+  const name = expr.left.text;
+  if (RESERVED.has(name)) return null;
+  return tryEmitNamedElement(name, expr.right, ctx, false);
 }
 
 function emitTextCall(call: ts.CallExpression, ctx: Ctx, asName?: string): string {
