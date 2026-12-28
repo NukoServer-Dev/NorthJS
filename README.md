@@ -1,0 +1,2 @@
+# NorthJS
+NorthScriptをJavaScriptで構築するパッケージ
