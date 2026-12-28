@@ -111,3 +111,39 @@ const label = text("")
   assert.match(source, /points\[1\] = 1/);
   assert.match(source, /setText\(label, len\(points\)\)/);
 });
+
+test('bundles local imports and inlines return-value functions', () => {
+  const { source, diagnostics } = compile(
+    `import { button, onTap, setText } from "@nekodev123/northjs/dsl";\n` +
+    `import { printText } from "./import-test.js";\n` +
+    `const world = printText("..");\n` +
+    `const hello = button("Hello!");\n` +
+    `onTap(hello, () => { setText(world, "Hello World!"); });\n`,
+    {
+      filename: 'example/hello.ts',
+      modules: {
+        './import-test.js':
+          `import { text } from "@nekodev123/northjs/dsl";\n` +
+          `export function printText(message: string) { return text(message); }\n`,
+      },
+    },
+  );
+  assert.deepEqual(diagnostics, []);
+  assert.match(source, /text\("\.\."\) as world/);
+  assert.match(source, /button\("Hello!"\) as hello/);
+  assert.match(source, /when tap\(hello\) \{/);
+  assert.doesNotMatch(source, /\bfn printText\b/);
+  assert.doesNotMatch(source, /\breturn\b/);
+});
+
+test('rejects unsupported value-return instead of emitting bare return', () => {
+  assert.throws(() => {
+    compile(`
+function broken(x: number) {
+  setText(label, x)
+  return x + 1
+}
+const label = text("")
+`);
+  }, /return values/);
+});

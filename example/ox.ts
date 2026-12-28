@@ -19,10 +19,17 @@ let games = 0;
 const status = text("○の番", { bold: true });
 const board = grid(3, 3);
 
-let reset!: Handle;
-let score!: Handle;
+let score: Handle;
 box("horizontal", () => {
-    reset = button("もう一度");
+    const reset = button("もう一度");
+
+    onTap(reset, () => {
+        clear(board);
+        setEnabled(board, true);
+        player = "○";
+        setText(status, player + "の番");
+    });
+
     score = text("対局数 0");
 });
 
@@ -51,11 +58,4 @@ onTap(board, (i: number) => {
         }
         setText(status, player + "の番");
     }
-});
-
-onTap(reset, () => {
-    clear(board);
-    setEnabled(board, true);
-    player = "○";
-    setText(status, player + "の番");
 });

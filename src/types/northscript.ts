@@ -19,6 +19,16 @@ export interface CompileResult {
 export interface CompileOptions {
   /** When true, preserve // line comments where possible. */
   preserveComments?: boolean;
+  /**
+   * Entry filename for the source. Used to resolve relative imports.
+   * When omitted, relative imports cannot be resolved from the filesystem.
+   */
+  filename?: string;
+  /**
+   * Optional in-memory module map. Keys can be exact specifiers, absolute paths,
+   * or paths as written in import statements.
+   */
+  modules?: Record<string, string>;
 }
 
 export interface RuntimeState {

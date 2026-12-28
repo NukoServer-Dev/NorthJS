@@ -1,6 +1,7 @@
-import { text, button, onTap, setText } from "@nekodev123/northjs/dsl";
+import { button, onTap, setText } from "@nekodev123/northjs/dsl";
+import { printText } from "./import-test.js";
 
-const world = text("..");
+const world = printText("..");
 const hello = button("Hello!");
 
 onTap(hello, () => {
