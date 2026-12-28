@@ -12,7 +12,7 @@ import {
     setText,
     text,
     type Handle,
-} from '../dist/dsl.js';
+} from '@nekodev123/northjs/dsl';
 
 let player = "○";
 let games = 0;
